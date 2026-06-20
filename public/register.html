@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectFlow AI - Create Account</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-body">
+    <div class="cursor-follower" id="cursorFollower"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="auth-container">
+        <div class="auth-decoration">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </div>
+        
+        <div class="auth-card glass-card register-card" id="registerCard">
+            <div class="auth-header">
+                <div class="brand-logo">
+                    <span class="brand-mark-large">P</span>
+                    <div class="brand-text">
+                        <strong>ProjectFlow</strong>
+                        <small>AI Workspace</small>
+                    </div>
+                </div>
+                <h1>Create account</h1>
+                <p class="auth-subtitle">Start managing projects with AI power</p>
+            </div>
+            
+            <form class="auth-form" id="registerForm">
+                <div class="form-group floating-label">
+                    <input type="text" id="registerName" required placeholder=" " autocomplete="name">
+                    <label for="registerName">Full name</label>
+                    <div class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="form-group floating-label">
+                    <input type="email" id="registerEmail" required placeholder=" " autocomplete="email">
+                    <label for="registerEmail">Email address</label>
+                    <div class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="form-group floating-label">
+                    <input type="password" id="registerPassword" required placeholder=" " autocomplete="new-password">
+                    <label for="registerPassword">Password</label>
+                    <div class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <span class="strength-text" id="strengthText"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group floating-label">
+                    <input type="password" id="registerConfirmPassword" required placeholder=" " autocomplete="new-password">
+                    <label for="registerConfirmPassword">Confirm password</label>
+                    <div class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <span class="confirm-message" id="confirmMessage"></span>
+                </div>
+                
+                <div class="terms-checkbox">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <div class="error-message" id="registerError" style="display: none;"></div>
+                
+                <button type="submit" class="primary-button auth-button" id="registerButton">
+                    <span>Create Account</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </form>
+            
+            <p class="auth-footer">
+                Already have an account? 
+                <a href="index.html" class="auth-link">Sign in</a>
+            </p>
+        </div>
+        
+        <div class="auth-bg">
+            <div class="bg-circle circle-1"></div>
+            <div class="bg-circle circle-2"></div>
+            <div class="bg-circle circle-3"></div>
+            <div class="bg-circle circle-4"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

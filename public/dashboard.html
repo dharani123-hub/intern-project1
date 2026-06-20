@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectFlow AI - Premium Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* PROJECTFLOW AI - PREMIUM SAAS DASHBOARD CSS  */
+        /* ============================================ */
+        :root {
+            --primary: #6366F1;
+            --primary-light: #818CF8;
+            --primary-dark: #4F46E5;
+            --secondary: #8B5CF6;
+            --accent: #06B6D4;
+            --bg-primary: #0A0A0F;
+            --bg-secondary: #111118;
+            --bg-card: rgba(17, 17, 28, 0.7);
+            --bg-glass: rgba(17, 17, 28, 0.5);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --success: #10B981;
+            --success-bg: rgba(16, 185, 129, 0.15);
+            --warning: #F59E0B;
+            --warning-bg: rgba(245, 158, 11, 0.15);
+            --danger: #EF4444;
+            --danger-bg: rgba(239, 68, 68, 0.15);
+            --border: rgba(99, 102, 241, 0.15);
+            --border-light: rgba(99, 102, 241, 0.08);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+            --glow-primary: 0 0 20px rgba(99, 102, 241, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 260px;
+        }
+
+        body.light-theme {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #F1F5F9;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.6);
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border: rgba(99, 102, 241, 0.2);
+            --border-light: rgba(99, 102, 241, 0.1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        body.light-theme .search-box,
+        body.light-theme .task-overview-item,
+        body.light-theme .deadline-item,
+        body.light-theme .quick-action-btn,
+        body.light-theme .form-group input,
+        body.light-theme .form-group textarea,
+        body.light-theme .form-group select,
+        body.light-theme .ai-chat-input input {
+            background: rgba(241, 245, 249, 0.8);
+        }
+        body.light-theme .project-table td,
+        body.light-theme .project-table th { border-color: rgba(0,0,0,0.06); }
+        body.light-theme .activity-timeline::before { background: rgba(0,0,0,0.1); }
+        body.light-theme .icon-btn,
+        body.light-theme .filter-chip { background: rgba(241, 245, 249, 0.8); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary); color: var(--text-primary);
+            line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* ========== LOGIN/REGISTER PAGE ========== */
+        .auth-container {
+            display: none; align-items: center; justify-content: center;
+            min-height: 100vh; position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #0A0A0F 0%, #111118 50%, #0A0A0F 100%);
+        }
+        .auth-container.active { display: flex; }
+        body.light-theme .auth-container {
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 50%, #F8FAFC 100%);
+        }
+        .auth-bg-circle {
+            position: absolute; border-radius: 50%; opacity: 0.08;
+            animation: float 20s infinite ease-in-out;
+        }
+        .auth-bg-circle.c1 { width: 600px; height: 600px; background: radial-gradient(circle, var(--primary), transparent); top: -200px; right: -200px; }
+        .auth-bg-circle.c2 { width: 500px; height: 500px; background: radial-gradient(circle, var(--secondary), transparent); bottom: -150px; left: -150px; animation-delay: -7s; }
+        .auth-bg-circle.c3 { width: 400px; height: 400px; background: radial-gradient(circle, var(--accent), transparent); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -14s; }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 50px) scale(0.9); }
+            75% { transform: translate(-40px, -20px) scale(1.05); }
+        }
+        .auth-card {
+            background: var(--bg-card); backdrop-filter: blur(30px);
+            border: 1px solid var(--border); border-radius: var(--radius-xl);
+            padding: 40px; width: 90%; max-width: 420px;
+            box-shadow: var(--shadow-lg), var(--glow-primary); position: relative; z-index: 1;
+        }
+        .auth-logo { display: flex; align-items: center; gap: 12px; justify-content: center; margin-bottom: 24px; }
+        .auth-logo-icon {
+            width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--glow-primary);
+        }
+        .auth-title {
+            font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .auth-subtitle { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+        .auth-form { display: flex; flex-direction: column; gap: 14px; }
+        .auth-input-group { position: relative; }
+        .auth-input-group input {
+            width: 100%; padding: 12px 16px 12px 42px; background: rgba(15, 15, 25, 0.8);
+            border: 1px solid var(--border); border-radius: var(--radius-md);
+            color: var(--text-primary); font-size: 14px; font-family: 'Inter', sans-serif;
+            outline: none; transition: all var(--transition-fast);
+        }
+        .auth-input-group input:focus { border-color: var(--primary); box-shadow: var(--glow-primary); }
+        .auth-input-group .input-icon {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); pointer-events: none; font-size: 16px;
+        }
+        .auth-btn {
+            width: 100%; padding: 13px; border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none; color: white; font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: all var(--transition-fast); margin-top: 4px;
+        }
+        .auth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5); }
+        .auth-error {
+            background: var(--danger-bg); border: 1px solid rgba(239,68,68,0.3);
+            color: var(--danger); padding: 10px 14px; border-radius: var(--radius-sm);
+            font-size: 13px; text-align: center; display: none; margin-bottom: 8px;
+        }
+        .auth-switch { text-align: center; margin-top: 16px; color: var(--text-muted); font-size: 13px; }
+        .auth-switch a { color: var(--primary-light); text-decoration: none; font-weight: 600; cursor: pointer; }
+        .auth-switch a:hover { text-decoration: underline; }
+        .demo-info {
+            margin-top: 12px; padding: 10px; background: rgba(99,102,241,0.1);
+            border-radius: var(--radius-sm); text-align: center; font-size: 11px; color: var(--text-muted);
+        }
+
+        /* ========== HAMBURGER MENU ========== */
+        .hamburger-btn {
+            display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            background: var(--bg-card); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); color: var(--text-primary);
+            cursor: pointer; align-items: center; justify-content: center;
+            transition: all var(--transition-fast); box-shadow: var(--shadow-md);
+        }
+        .hamburger-btn:hover { border-color: var(--primary); box-shadow: var(--glow-primary); }
+        .hamburger-btn svg { width: 24px; height: 24px; }
+        .sidebar-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); z-index: 99; backdrop-filter: blur(2px);
+        }
+        .sidebar-overlay.active { display: block; }
+
+        /* ========== GLASS CARD ========== */
+        .glass-card {
+            background: var(--bg-card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm); transition: all var(--transition-base);
+        }
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: var(--shadow-md), var(--glow-primary); transform: translateY(-2px);
+        }
+
+        /* ========== APP CONTAINER ========== */
+        .app-container { display: flex; min-height: 100vh; }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: var(--sidebar-width); background: var(--bg-secondary);
+            border-right: 1px solid var(--border-light);
+            position: fixed; top: 0; left: 0; bottom: 0; z-index: 150;
+            display: flex; flex-direction: column; backdrop-filter: blur(20px);
+            transition: transform var(--transition-base);
+        }
+        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--border-light); }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--glow-primary);
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo-subtitle { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .sidebar-nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+            border-radius: var(--radius-md); color: var(--text-secondary);
+            text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all var(--transition-fast); position: relative; cursor: pointer;
+        }
+        .nav-item:hover { background: rgba(99, 102, 241, 0.1); color: var(--text-primary); }
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            color: var(--primary-light);
+        }
+        .nav-item.active::before {
+            content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+            width: 3px; height: 20px; background: var(--primary); border-radius: 0 3px 3px 0;
+        }
+        .nav-badge {
+            margin-left: auto; background: var(--primary); color: white;
+            font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: 600;
+        }
+        .nav-badge.new { background: linear-gradient(135deg, #EC4899, #8B5CF6); }
+        .sidebar-footer {
+            padding: 16px 20px; border-top: 1px solid var(--border-light);
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+        .user-avatar {
+            width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 600; color: white; cursor: pointer; transition: all var(--transition-fast);
+        }
+        .user-avatar:hover { transform: scale(1.1); box-shadow: var(--glow-primary); }
+        .user-info { display: flex; flex-direction: column; flex: 1; }
+        .user-name { font-size: 13px; font-weight: 600; }
+        .user-role { font-size: 11px; color: var(--text-muted); }
+        .logout-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 10px; background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-md);
+            color: var(--danger); font-size: 13px; font-weight: 600; cursor: pointer;
+            transition: all var(--transition-fast); font-family: 'Inter', sans-serif;
+        }
+        .logout-btn:hover { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); }
+        .logout-btn svg { width: 16px; height: 16px; }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content { flex: 1; margin-left: var(--sidebar-width); min-height: 100vh; }
+        .topbar {
+            height: 72px; background: var(--bg-glass); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light); padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 50;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 16px; flex: 1; }
+        .search-box {
+            display: flex; align-items: center; gap: 10px;
+            background: rgba(15, 15, 25, 0.8); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: 8px 16px;
+            flex: 1; max-width: 400px; transition: all var(--transition-fast);
+        }
+        .search-box:focus-within { border-color: var(--primary); box-shadow: var(--glow-primary); }
+        .search-box input {
+            flex: 1; background: none; border: none; color: var(--text-primary);
+            font-size: 14px; outline: none;
+        }
+        .search-box input::placeholder { color: var(--text-muted); }
+        .filter-chips { display: flex; gap: 8px; }
+        .filter-chip {
+            padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+            background: rgba(15, 15, 25, 0.8); border: 1px solid var(--border);
+            color: var(--text-secondary); cursor: pointer; transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+        .filter-chip:hover, .filter-chip.active { background: var(--primary); border-color: var(--primary); color: white; }
+        .topbar-right { display: flex; align-items: center; gap: 12px; position: relative; }
+        .icon-btn {
+            width: 40px; height: 40px; border-radius: var(--radius-md);
+            background: rgba(15, 15, 25, 0.8); border: 1px solid var(--border);
+            color: var(--text-secondary); cursor: pointer; display: flex;
+            align-items: center; justify-content: center; transition: all var(--transition-fast);
+            position: relative;
+        }
+        .icon-btn:hover { border-color: var(--primary); color: var(--text-primary); }
+        .notification-dot {
+            position: absolute; top: 8px; right: 8px; width: 8px; height: 8px;
+            background: var(--danger); border-radius: 50%; border: 2px solid var(--bg-secondary);
+        }
+        .profile-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: 2px solid transparent; color: white; font-size: 14px; font-weight: 700;
+            cursor: pointer; transition: all var(--transition-fast);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .profile-btn:hover { transform: scale(1.1); box-shadow: var(--glow-primary); border-color: var(--primary-light); }
+        .profile-dropdown {
+            display: none; position: absolute; top: 60px; right: 0; width: 240px;
+            padding: 12px; z-index: 60; animation: fadeInUp 0.2s ease;
+        }
+        .profile-dropdown.active { display: block; }
+        .profile-dropdown-item {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+            border-radius: var(--radius-sm); cursor: pointer; font-size: 13px; font-weight: 500;
+            transition: all var(--transition-fast); border: none; background: none;
+            color: var(--text-primary); width: 100%; font-family: 'Inter', sans-serif;
+        }
+        .profile-dropdown-item:hover { background: rgba(99, 102, 241, 0.15); }
+        .profile-dropdown-item.danger { color: var(--danger); }
+        .profile-dropdown-item.danger:hover { background: var(--danger-bg); }
+        .profile-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+        /* ========== AI CHAT MODAL ========== */
+        .ai-chat-modal {
+            display: none; position: fixed; bottom: 24px; right: 24px;
+            width: 380px; max-height: 500px; z-index: 200;
+            flex-direction: column; overflow: hidden; animation: fadeInUp 0.3s ease;
+        }
+        .ai-chat-modal.active { display: flex; }
+        .ai-chat-header {
+            padding: 16px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .ai-chat-header h3 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+        .ai-chat-body {
+            flex: 1; padding: 16px; overflow-y: auto; max-height: 300px;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .ai-message { padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; max-width: 85%; }
+        .ai-message.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .ai-message.assistant { background: rgba(139, 92, 246, 0.15); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .ai-chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+        .ai-chat-input input {
+            flex: 1; padding: 8px 12px; border-radius: var(--radius-sm);
+            background: rgba(15,15,25,0.8); border: 1px solid var(--border);
+            color: var(--text-primary); font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+        }
+        .ai-chat-input button {
+            padding: 8px 16px; border-radius: var(--radius-sm); background: var(--primary);
+            border: none; color: white; cursor: pointer; font-weight: 600; font-size: 13px;
+        }
+
+        /* ========== SECTION PAGES ========== */
+        .section-page { display: none; padding: 24px; }
+        .section-page.active { display: block; }
+        .section-page h2 { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+        .section-page .glass-card { padding: 40px; text-align: center; }
+        .section-page .section-icon { font-size: 64px; margin-bottom: 16px; }
+        .section-page h3 { font-size: 20px; margin-bottom: 8px; }
+        .section-page p { color: var(--text-muted); font-size: 14px; }
+
+        /* ========== DASHBOARD CONTENT ========== */
+        .dashboard-content { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+        .welcome-section { padding: 24px 28px; }
+        .welcome-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .welcome-left { display: flex; align-items: center; gap: 16px; }
+        .welcome-avatar {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; font-weight: 700; color: white; box-shadow: var(--glow-primary);
+        }
+        .welcome-text h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+        .gradient-text { background: linear-gradient(135deg, var(--primary-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .welcome-date { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+        .welcome-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .action-btn {
+            padding: 10px 18px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600;
+            border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+            transition: all var(--transition-fast); color: white;
+        }
+        .action-btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); }
+        .action-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); }
+        .action-btn.secondary { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: var(--text-primary); }
+        .action-btn.secondary:hover { background: rgba(255, 255, 255, 0.12); }
+        .action-btn.ai { background: linear-gradient(135deg, #EC4899, #8B5CF6); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3); }
+        .action-btn.ai:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5); }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .kpi-card { padding: 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; position: relative; overflow: hidden; }
+        .kpi-card::after { content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent 70%); border-radius: 50%; transform: translate(30px, -30px); }
+        .kpi-icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(99, 102, 241, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 22px; }
+        .kpi-content { flex: 1; }
+        .kpi-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; display: block; margin-bottom: 4px; }
+        .kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -1px; display: block; }
+        .kpi-change { font-size: 11px; font-weight: 500; display: block; margin-top: 2px; }
+        .kpi-change.positive { color: var(--success); }
+        .kpi-change.warning { color: var(--warning); }
+        .kpi-progress { margin-top: 8px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .kpi-progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px; transition: width 1s ease; }
+        .kpi-card.highlight { border-color: rgba(99, 102, 241, 0.4); }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .dashboard-card { padding: 24px; }
+        .dashboard-card.span-2 { grid-column: span 2; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .card-header h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
+        .text-btn { background: none; border: none; color: var(--primary-light); cursor: pointer; font-size: 13px; font-weight: 500; }
+        .text-btn:hover { text-decoration: underline; }
+        .health-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); }
+        .health-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+        .health-dot.healthy { background: var(--success); }
+        .health-dot.at-risk { background: var(--warning); }
+        .health-dot.delayed { background: var(--danger); }
+        .table-wrapper { overflow-x: auto; }
+        .project-table { width: 100%; border-collapse: collapse; }
+        .project-table th { text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+        .project-table td { padding: 14px 16px; font-size: 13px; border-bottom: 1px solid var(--border-light); }
+        .project-name { font-weight: 600; }
+        .status-badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; display: inline-block; }
+        .status-badge.active { background: var(--success-bg); color: var(--success); }
+        .status-badge.completed { background: var(--info-bg); color: var(--info); }
+        .status-badge.at-risk { background: var(--warning-bg); color: var(--warning); }
+        .status-badge.delayed { background: var(--danger-bg); color: var(--danger); }
+        .progress-cell { display: flex; align-items: center; gap: 10px; }
+        .progress-bar-sm { flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+        .progress-fill.healthy { background: var(--success); }
+        .progress-fill.at-risk { background: var(--warning); }
+        .progress-fill.delayed { background: var(--danger); }
+        .progress-text { font-size: 12px; font-weight: 600; min-width: 35px; }
+        .task-overview-list { display: flex; flex-direction: column; gap: 8px; }
+        .task-overview-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(15, 15, 25, 0.5); border-radius: var(--radius-md); border: 1px solid var(--border-light); transition: all var(--transition-fast); }
+        .task-overview-item:hover { border-color: var(--primary); }
+        .task-priority-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .task-priority-dot.high { background: var(--danger); }
+        .task-priority-dot.medium { background: var(--warning); }
+        .task-priority-dot.low { background: var(--success); }
+        .task-overview-info { flex: 1; }
+        .task-overview-name { font-size: 13px; font-weight: 500; display: block; }
+        .task-overview-meta { font-size: 11px; color: var(--text-muted); }
+        .task-overview-badge { padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 600; }
+        .task-overview-badge.overdue { background: var(--danger-bg); color: var(--danger); }
+        .task-overview-badge.completed { background: var(--success-bg); color: var(--success); }
+        .chart-tabs { display: flex; gap: 4px; }
+        .chart-tab { padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; background: transparent; border: none; color: var(--text-muted); cursor: pointer; transition: all var(--transition-fast); }
+        .chart-tab.active { background: rgba(99, 102, 241, 0.2); color: var(--primary-light); }
+        .chart-container { height: 280px; display: flex; align-items: center; justify-content: center; }
+        .chart-placeholder { display: flex; gap: 40px; align-items: flex-end; }
+        .chart-bar { width: 50px; border-radius: 8px 8px 0 0; transition: all 0.6s ease; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8px; font-size: 11px; font-weight: 600; color: white; }
+        .ai-panel { border-color: rgba(139, 92, 246, 0.3); }
+        .ai-badge { font-size: 10px; padding: 3px 8px; border-radius: 8px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3)); color: #C084FC; font-weight: 600; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .ai-insights-list { display: flex; flex-direction: column; gap: 10px; }
+        .ai-insight { padding: 14px; border-radius: var(--radius-md); background: rgba(139, 92, 246, 0.08); border-left: 3px solid var(--secondary); font-size: 13px; cursor: pointer; }
+        .ai-insight:hover { background: rgba(139, 92, 246, 0.15); }
+        .ai-insight p { margin-bottom: 4px; }
+        .ai-insight small { color: var(--text-muted); font-size: 11px; }
+        .ai-insight.warning { border-left-color: var(--warning); background: rgba(245, 158, 11, 0.08); }
+        .ai-insight.success { border-left-color: var(--success); background: rgba(16, 185, 129, 0.08); }
+        .activity-timeline { position: relative; padding-left: 20px; }
+        .activity-timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .activity-item { position: relative; padding: 0 0 16px 20px; }
+        .activity-item::before { content: ''; position: absolute; left: -16px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); border: 2px solid var(--bg-primary); }
+        .activity-item p { font-size: 13px; }
+        .activity-item small { color: var(--text-muted); font-size: 11px; }
+        .deadlines-list { display: flex; flex-direction: column; gap: 10px; }
+        .deadline-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(15, 15, 25, 0.5); border-radius: var(--radius-md); border: 1px solid var(--border-light); }
+        .deadline-date { width: 50px; text-align: center; flex-shrink: 0; }
+        .deadline-day { font-size: 20px; font-weight: 700; display: block; line-height: 1; }
+        .deadline-month { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+        .deadline-info { flex: 1; }
+        .deadline-name { font-size: 13px; font-weight: 500; display: block; }
+        .deadline-type { font-size: 11px; color: var(--text-muted); }
+        .deadline-urgent { color: var(--danger); font-size: 11px; font-weight: 600; }
+        .quick-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .quick-action-btn { padding: 16px; border-radius: var(--radius-md); background: rgba(15, 15, 25, 0.5); border: 1px solid var(--border-light); color: var(--text-primary); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; transition: all var(--transition-fast); font-family: 'Inter', sans-serif; }
+        .quick-action-btn:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); transform: translateY(-2px); }
+        .quick-action-btn.ai-btn { border-color: rgba(139, 92, 246, 0.3); }
+        .quick-action-btn.ai-btn:hover { border-color: var(--secondary); background: rgba(139, 92, 246, 0.15); }
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { width: 90%; max-width: 520px; padding: 32px; max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .modal-header h2 { font-size: 20px; font-weight: 700; }
+        .close-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: var(--text-secondary); cursor: pointer; font-size: 16px; }
+        .close-btn:hover { background: rgba(239,68,68,0.3); color: var(--danger); }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-secondary); }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 14px; background: rgba(15,15,25,0.8); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-primary); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: all var(--transition-fast); }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); box-shadow: var(--glow-primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .submit-btn { width: 100%; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border: none; color: white; font-size: 15px; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); margin-top: 8px; }
+        .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4); }
+
+        .hidden { display: none !important; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .kpi-card, .dashboard-card, .welcome-section { animation: fadeInUp 0.6s ease forwards; }
+        .kpi-card:nth-child(2) { animation-delay: 0.1s; }
+        .kpi-card:nth-child(3) { animation-delay: 0.2s; }
+        .kpi-card:nth-child(4) { animation-delay: 0.3s; }
+        .kpi-card:nth-child(5) { animation-delay: 0.4s; }
+        .kpi-card:nth-child(6) { animation-delay: 0.5s; }
+
+        @media (max-width: 1400px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } .dashboard-grid { grid-template-columns: 1fr 1fr; } .dashboard-card.span-2 { grid-column: span 2; } }
+        @media (max-width: 1024px) {
+            .hamburger-btn { display: flex; }
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .dashboard-card.span-2 { grid-column: span 1; }
+            .filter-chips { display: none; }
+        }
+        @media (max-width: 640px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+            .welcome-content { flex-direction: column; align-items: flex-start; }
+            .welcome-actions { width: 100%; }
+            .action-btn { flex: 1; justify-content: center; }
+            .form-row { grid-template-columns: 1fr; }
+            .quick-actions-grid { grid-template-columns: 1fr; }
+            .ai-chat-modal { width: 90vw; right: 5vw; bottom: 12px; }
+        }
+        .modal {
+    display: none;
+}
+
+.modal.active {
+    display: flex !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+    </style>
+</head>
+<body>
+    <div id="authPage" class="auth-container active">
+        <div class="auth-bg-circle c1"></div><div class="auth-bg-circle c2"></div><div class="auth-bg-circle c3"></div>
+        <div class="auth-card"><div class="auth-logo"><div class="auth-logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+            <h1 class="auth-title" id="authTitle">Welcome back</h1><p class="auth-subtitle" id="authSubtitle">Sign in to your premium workspace</p>
+            <div class="auth-error" id="authError"></div>
+            <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)"><div class="auth-input-group"><span class="input-icon">📧</span><input type="email" id="loginEmail" placeholder="Email address" required></div><div class="auth-input-group"><span class="input-icon">🔒</span><input type="password" id="loginPassword" placeholder="Password" required></div><button type="submit" class="auth-btn">Sign In →</button></form>
+            <form class="auth-form hidden" id="registerForm" onsubmit="handleRegister(event)"><div class="auth-input-group"><span class="input-icon">👤</span><input type="text" id="regName" placeholder="Full name" required></div><div class="auth-input-group"><span class="input-icon">📧</span><input type="email" id="regEmail" placeholder="Email address" required></div><div class="auth-input-group"><span class="input-icon">🔒</span><input type="password" id="regPassword" placeholder="Password (min 6 chars)" required minlength="6"></div><div class="auth-input-group"><span class="input-icon">✓</span><input type="password" id="regConfirmPassword" placeholder="Confirm password" required></div><button type="submit" class="auth-btn">Create Account →</button></form>
+            <p class="auth-switch" id="authSwitch">Don't have an account? <a onclick="showRegisterForm()">Create one</a></p><div class="demo-info">🔑 Demo: <strong>alex@demo.com</strong> / <strong>demo123</strong></div>
+        </div>
+    </div>
+
+    <div id="dashboardPage" class="hidden">
+        <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()"><svg id="hamburgerIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+        <div class="app-container">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header"><div class="logo"><div class="logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="logo-text"><span class="logo-title">ProjectFlow</span><span class="logo-subtitle">AI Workspace</span></div></div></div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="dashboard" onclick="switchSection('dashboard', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Dashboard</span><span class="nav-badge">12</span></a>
+                    <a href="#" class="nav-item" data-section="projects" onclick="switchSection('projects', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Projects</span></a>
+                    <a href="#" class="nav-item" data-section="tasks" onclick="switchSection('tasks', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Tasks</span></a>
+                    <a href="#" class="nav-item" data-section="analytics" onclick="switchSection('analytics', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Analytics</span></a>
+                    <a href="#" class="nav-item" data-section="ai" onclick="switchSection('ai', this); openAIChat();"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg><span>AI Assistant</span><span class="nav-badge new">NEW</span></a>
+                    <a href="#" class="nav-item" data-section="notifications" onclick="switchSection('notifications', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Notifications</span></a>
+                </nav>
+                <div class="sidebar-footer"><div class="user-profile"><div class="user-avatar" id="sidebarAvatar" onclick="toggleProfileDropdown()">AM</div><div class="user-info"><span class="user-name" id="sidebarUserName">Alex Morgan</span><span class="user-role">Project Manager</span></div></div><button class="logout-btn" onclick="handleLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Logout</span></button></div>
+            </aside>
+            <main class="main-content">
+                <header class="topbar"><div class="topbar-left"><div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search..." id="globalSearch"></div><div class="filter-chips"><button class="filter-chip active">All</button><button class="filter-chip">Active</button><button class="filter-chip">Completed</button></div></div>
+                <div class="topbar-right"><button class="icon-btn notification-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notification-dot"></span></button><button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()"><span id="themeIcon">🌙</span></button><button class="profile-btn" id="profileBtn" onclick="toggleProfileDropdown()"><span id="topbarAvatar">AM</span></button>
+                <div class="profile-dropdown glass-card" id="profileDropdown"><div style="padding:8px 12px;border-bottom:1px solid var(--border);margin-bottom:4px;"><strong style="font-size:13px;display:block;" id="dropdownName">Alex Morgan</strong><small style="color:var(--text-muted);font-size:11px;" id="dropdownEmail">alex@demo.com</small></div><button class="profile-dropdown-item">👤 My Profile</button><button class="profile-dropdown-item">⚙️ Settings</button><div class="profile-divider"></div><button class="profile-dropdown-item danger" onclick="handleLogout()">🚪 Logout</button></div></div></header>
+
+                <!-- DASHBOARD SECTION -->
+                <div class="section-page active" id="section-dashboard">
+                    <div class="dashboard-content">
+                        <section class="welcome-section glass-card"><div class="welcome-content"><div class="welcome-left"><div class="welcome-avatar" id="welcomeAvatar">AM</div><div class="welcome-text"><h1>Good morning, <span class="gradient-text" id="welcomeName">Alex</span> 👋</h1><p class="welcome-date" id="currentDateTime"></p></div></div><div class="welcome-actions"><button class="action-btn primary" onclick="openProjectModal()">+ New Project</button><button class="action-btn secondary" onclick="openTaskModal()">✓ Add Task</button><button class="action-btn ai" onclick="openAIChat()">🤖 AI Chat</button></div></div></section>
+                        <section class="kpi-grid" id="kpiGrid"></section>
+                        <div class="dashboard-grid"><section class="dashboard-card glass-card span-2"><div class="card-header"><h2>📊 Project Health Overview</h2><div class="health-legend"><span><span class="health-dot healthy"></span> Healthy (7)</span><span><span class="health-dot at-risk"></span> At Risk (3)</span><span><span class="health-dot delayed"></span> Delayed (2)</span></div></div><div class="table-wrapper"><table class="project-table"><thead><tr><th>Project Name</th><th>Status</th><th>Progress</th><th>Due Date</th><th>Health</th></tr></thead><tbody id="projectTableBody"></tbody></table></div></section><section class="dashboard-card glass-card"><div class="card-header"><h2>📋 Task Overview</h2></div><div class="task-overview-list" id="taskOverviewList"></div></section></div>
+                        <div class="dashboard-grid"><section class="dashboard-card glass-card span-2"><div class="card-header"><h2>📈 Analytics</h2><div class="chart-tabs"><button class="chart-tab active" onclick="updateChart('status', this)">Tasks by Status</button><button class="chart-tab" onclick="updateChart('priority', this)">By Priority</button><button class="chart-tab" onclick="updateChart('monthly', this)">Monthly</button></div></div><div class="chart-container" id="chartContainer"></div></section><section class="dashboard-card glass-card ai-panel"><div class="card-header"><h2>🤖 AI Insights</h2><span class="ai-badge">Live</span></div><div class="ai-insights-list" id="aiInsightsList"></div></section></div>
+                        <div class="dashboard-grid"><section class="dashboard-card glass-card"><div class="card-header"><h2>🕐 Activity Timeline</h2></div><div class="activity-timeline" id="activityTimeline"></div></section><section class="dashboard-card glass-card"><div class="card-header"><h2>⏰ Upcoming Deadlines</h2></div><div class="deadlines-list" id="deadlinesList"></div></section><section class="dashboard-card glass-card"><div class="card-header"><h2>⚡ Quick Actions</h2></div><div class="quick-actions-grid"><button class="quick-action-btn" onclick="openProjectModal()">📁<span>Create Project</span></button><button class="quick-action-btn" onclick="openTaskModal()">✅<span>Create Task</span></button><button class="quick-action-btn ai-btn" onclick="openAIChat()">🤖<span>AI Assistant</span></button><button class="quick-action-btn">📥<span>Export Report</span></button></div></section></div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS SECTION -->
+                <div class="section-page" id="section-projects">
+                    <h2>📁 Projects</h2>
+                    <div class="glass-card" style="padding:40px;text-align:center;">
+                        <div class="section-icon">📁</div>
+                        <h3>Project Management</h3>
+                        <p style="color:var(--text-muted);margin-bottom:20px;">View and manage all your projects in one place.</p>
+                        <button class="action-btn primary" onclick="openProjectModal()">+ Create New Project</button>
+                        <div style="margin-top:24px;text-align:left;">
+                            <div class="table-wrapper"><table class="project-table"><thead><tr><th>Project Name</th><th>Status</th><th>Progress</th><th>Due Date</th><th>Health</th></tr></thead><tbody id="projectTableBodyFull"></tbody></table></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TASKS SECTION -->
+                <div class="section-page" id="section-tasks">
+                    <h2>✅ Tasks</h2>
+                    <div class="glass-card" style="padding:40px;text-align:center;">
+                        <div class="section-icon">✅</div>
+                        <h3>Task Management</h3>
+                        <p style="color:var(--text-muted);margin-bottom:20px;">Track and manage all your tasks efficiently.</p>
+                        <button class="action-btn secondary" onclick="openTaskModal()">+ Add New Task</button>
+                        <div style="margin-top:24px;text-align:left;" id="taskListFull"></div>
+                    </div>
+                </div>
+
+                <!-- ANALYTICS SECTION -->
+                <div class="section-page" id="section-analytics">
+                    <h2>📈 Analytics</h2>
+                    <div class="glass-card" style="padding:40px;text-align:center;">
+                        <div class="section-icon">📈</div>
+                        <h3>Advanced Analytics</h3>
+                        <p style="color:var(--text-muted);margin-bottom:20px;">Deep insights into your project performance.</p>
+                        <div class="chart-tabs" style="justify-content:center;margin-bottom:20px;"><button class="chart-tab active" onclick="updateChartFull('status', this)">By Status</button><button class="chart-tab" onclick="updateChartFull('priority', this)">By Priority</button><button class="chart-tab" onclick="updateChartFull('monthly', this)">Monthly</button></div>
+                        <div class="chart-container" id="chartContainerFull" style="height:300px;"></div>
+                    </div>
+                </div>
+
+                <!-- AI ASSISTANT SECTION -->
+                <div class="section-page" id="section-ai">
+                    <h2>🤖 AI Assistant</h2>
+                    <div class="glass-card" style="padding:40px;text-align:center;">
+                        <div class="section-icon">🤖</div>
+                        <h3>AI-Powered Insights</h3>
+                        <p style="color:var(--text-muted);margin-bottom:20px;">Get intelligent suggestions and automate your workflow.</p>
+                        <button class="action-btn ai" onclick="openAIChat()">💬 Open AI Chat</button>
+                        <div style="margin-top:24px;text-align:left;" id="aiInsightsListFull"></div>
+                    </div>
+                </div>
+
+                <!-- NOTIFICATIONS SECTION -->
+                <div class="section-page" id="section-notifications">
+                    <h2>🔔 Notifications</h2>
+                    <div class="glass-card" style="padding:40px;text-align:center;">
+                        <div class="section-icon">🔔</div>
+                        <h3>Notification Center</h3>
+                        <p style="color:var(--text-muted);margin-bottom:20px;">Stay updated with all project activities and alerts.</p>
+                        <div style="text-align:left;" id="notificationListFull"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="ai-chat-modal glass-card" id="aiChatModal"><div class="ai-chat-header"><h3>🤖 AI Assistant</h3><button class="close-btn" onclick="closeAIChat()">✕</button></div><div class="ai-chat-body" id="aiChatBody"><div class="ai-message assistant">👋 Hello! I'm your AI project assistant. Ask me about your projects!</div></div><div class="ai-chat-input"><input type="text" id="aiChatInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter')sendAIMessage()"><button onclick="sendAIMessage()">Send</button></div></div>
+    <div class="modal" id="projectModal"><div class="modal-content glass-card"><div class="modal-header"><h2>Create New Project</h2><button class="close-btn" onclick="closeProjectModal()">✕</button></div><form onsubmit="createProject(event)"><div class="form-group"><label>Project Name</label><input type="text" id="projectName" required></div><div class="form-group"><label>Description</label><textarea id="projectDesc" rows="3"></textarea></div><div class="form-row"><div class="form-group"><label>Start Date</label><input type="date" id="projectStart"></div><div class="form-group"><label>End Date</label><input type="date" id="projectEnd"></div></div><button type="submit" class="submit-btn">Create Project</button></form></div></div>
+    <div class="modal" id="taskModal"><div class="modal-content glass-card"><div class="modal-header"><h2>Create New Task</h2><button class="close-btn" onclick="closeTaskModal()">✕</button></div><form onsubmit="createTask(event)"><div class="form-group"><label>Task Name</label><input type="text" id="taskName" required></div><div class="form-group"><label>Project</label><select id="taskProject"></select></div><div class="form-row"><div class="form-group"><label>Priority</label><select id="taskPriority"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div><div class="form-group"><label>Due Date</label><input type="date" id="taskDueDate"></div></div><button type="submit" class="submit-btn">Create Task</button></form></div></div>
+
+    <script>
+        function getUsers() { const u = localStorage.getItem('projectflow_users'); return u ? JSON.parse(u) : [{ email: 'alex@demo.com', password: 'demo123', name: 'Alex Morgan', avatar: 'AM' }]; }
+        function saveUsers(users) { localStorage.setItem('projectflow_users', JSON.stringify(users)); }
+        if (localStorage.getItem('token')) {
+            const currentUser = JSON.parse(localStorage.getItem('user'));
+
+if (currentUser) {
+    const welcomeName = document.getElementById('welcomeName');
+    const sidebarUserName = document.getElementById('sidebarUserName');
+    const dropdownName = document.getElementById('dropdownName');
+    const dropdownEmail = document.getElementById('dropdownEmail');
+
+    if (welcomeName) welcomeName.textContent = currentUser.fullName;
+    if (sidebarUserName) sidebarUserName.textContent = currentUser.fullName;
+    if (dropdownName) dropdownName.textContent = currentUser.fullName;
+    if (dropdownEmail) dropdownEmail.textContent = currentUser.email;
+}
+    document.getElementById('authPage').classList.remove('active');
+    document.getElementById('dashboardPage').classList.remove('hidden');
+  
+}
+{ document.getElementById('authPage').classList.remove('active'); document.getElementById('dashboardPage').classList.remove('hidden'); loadUserData();  }
+
+        function showRegisterForm() { document.getElementById('loginForm').classList.add('hidden'); document.getElementById('registerForm').classList.remove('hidden'); document.getElementById('authTitle').textContent = 'Create account'; document.getElementById('authSubtitle').textContent = 'Start managing projects with AI power'; document.getElementById('authSwitch').innerHTML = 'Already have an account? <a onclick="showLoginForm()">Sign in</a>'; document.getElementById('authError').style.display = 'none'; }
+        function showLoginForm() { document.getElementById('registerForm').classList.add('hidden'); document.getElementById('loginForm').classList.remove('hidden'); document.getElementById('authTitle').textContent = 'Welcome back'; document.getElementById('authSubtitle').textContent = 'Sign in to your premium workspace'; document.getElementById('authSwitch').innerHTML = "Don't have an account? <a onclick=\"showRegisterForm()\">Create one</a>"; document.getElementById('authError').style.display = 'none'; }
+
+        function handleRegister(e) { e.preventDefault(); const name = document.getElementById('regName').value.trim(), email = document.getElementById('regEmail').value.trim(), password = document.getElementById('regPassword').value, confirmPassword = document.getElementById('regConfirmPassword').value, err = document.getElementById('authError'); if (!name || !email || !password || !confirmPassword) { err.textContent = 'Please fill all fields'; err.style.display = 'block'; return; } if (name.length < 2) { err.textContent = 'Name too short'; err.style.display = 'block'; return; } if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Invalid email'; err.style.display = 'block'; return; } if (password.length < 6) { err.textContent = 'Password must be at least 6 characters'; err.style.display = 'block'; return; } if (password !== confirmPassword) { err.textContent = 'Passwords do not match'; err.style.display = 'block'; return; } const users = getUsers(); if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) { err.textContent = 'Email already registered.'; err.style.display = 'block'; return; } const avatar = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2); users.push({ email, password, name, avatar }); saveUsers(users); localStorage.setItem('projectflow_logged_in', 'true'); localStorage.setItem('projectflow_user', JSON.stringify({ email, password, name, avatar })); err.style.display = 'none'; const btn = document.getElementById('registerForm').querySelector('button'); btn.textContent = '✓ Account Created!'; btn.style.background = 'linear-gradient(135deg, #10B981, #059669)'; setTimeout(() => { document.getElementById('authPage').classList.remove('active'); document.getElementById('dashboardPage').classList.remove('hidden'); loadUserData(); initDashboard(); showToast('Welcome, ' + name + '!'); }, 600); }
+        function handleLogin(e) { e.preventDefault(); const email = document.getElementById('loginEmail').value.trim(), password = document.getElementById('loginPassword').value, err = document.getElementById('authError'); if (!email || !password) { err.textContent = 'Please fill all fields'; err.style.display = 'block'; return; } const users = getUsers(); const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password); if (user) { localStorage.setItem('projectflow_logged_in', 'true'); localStorage.setItem('projectflow_user', JSON.stringify(user)); err.style.display = 'none'; const btn = document.getElementById('loginForm').querySelector('button'); btn.textContent = '✓ Success!'; btn.style.background = 'linear-gradient(135deg, #10B981, #059669)'; setTimeout(() => { document.getElementById('authPage').classList.remove('active'); document.getElementById('dashboardPage').classList.remove('hidden'); loadUserData(); initDashboard(); showToast('Welcome back, ' + user.name + '!'); }, 500); } else { err.textContent = 'Invalid email or password.'; err.style.display = 'block'; } }
+
+        function loadUserData() { const user = JSON.parse(localStorage.getItem('projectflow_user') || '{}'); if (user.name) { document.getElementById('sidebarUserName').textContent = user.name; document.getElementById('welcomeName').textContent = user.name.split(' ')[0]; document.getElementById('sidebarAvatar').textContent = user.avatar || 'U'; document.getElementById('welcomeAvatar').textContent = user.avatar || 'U'; document.getElementById('topbarAvatar').textContent = user.avatar || 'U'; document.getElementById('dropdownName').textContent = user.name; document.getElementById('dropdownEmail').textContent = user.email; } }
+        function handleLogout() { if (confirm('Logout?')) { localStorage.removeItem('projectflow_logged_in'); localStorage.removeItem('projectflow_user'); document.getElementById('dashboardPage').classList.add('hidden'); document.getElementById('authPage').classList.add('active'); showLoginForm(); document.getElementById('loginForm').reset(); document.getElementById('registerForm').reset(); document.getElementById('authError').style.display = 'none'; showToast('Logged out!'); } }
+
+        // NAVIGATION - SWITCH SECTIONS
+        function switchSection(section, el) {
+            document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const target = document.getElementById('section-' + section);
+            if (target) target.classList.add('active');
+            if (el) el.classList.add('active');
+            closeSidebar();
+            if (section === 'dashboard') initDashboard();
+            if (section === 'projects') renderProjectTableFull();
+            if (section === 'tasks') renderTaskListFull();
+            if (section === 'analytics') updateChartFull('status', document.querySelector('#section-analytics .chart-tab.active'));
+            if (section === 'notifications') renderNotificationListFull();
+            if (section === 'ai') renderAIInsightsFull();
+        }
+
+        function renderProjectTableFull() {
+            const tbody = document.getElementById('projectTableBodyFull');
+            if (!tbody) return;
+            tbody.innerHTML = window.dashboardData.projects.map(p => `
+<tr>
+<td class="project-name">${p.name}</td>
+<td><span class="status-badge ${p.status}">${p.status}</span></td>
+</tr>
+`).join('');
+        }
+
+        function renderTaskListFull() {
+            const el = document.getElementById('taskListFull'); if (!el) return;
+            el.innerHTML = '<div class="task-overview-list">' +window.dashboardData.tasks.map(t => {
+                const pc = t.priority==='HIGH'||t.priority==='URGENT'?'high':t.priority==='MEDIUM'?'medium':'low';
+                const badge = t.status==='completed'?'<span class="task-overview-badge completed">Done</span>':(t.status==='pending'&&new Date(t.dueDate)<new Date())?'<span class="task-overview-badge overdue">Overdue</span>':'<span class="task-overview-badge">Pending</span>';
+                return `<div class="task-overview-item"><div class="task-priority-dot ${pc}"></div><div class="task-overview-info"><span class="task-overview-name">${t.name}</span><span class="task-overview-meta">${t.project} · ${new Date(t.dueDate).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span></div>${badge}</div>`;
+            }).join('') + '</div>';
+        }
+
+        function renderNotificationListFull() {
+            const el = document.getElementById('notificationListFull'); if (!el) return;
+            const notifs = window.dashboardData.activities.slice(0, 10);
+            el.innerHTML = notifs.map(a => `<div class="notification-item" style="padding:12px;background:rgba(15,15,25,0.5);border-radius:8px;margin-bottom:8px;border:1px solid var(--border-light);"><p style="font-size:13px;">${a.action}: ${a.detail}</p><small style="color:var(--text-muted);">${a.time}</small></div>`).join('');
+        }
+
+        function renderAIInsightsFull() {
+            const el = document.getElementById('aiInsightsListFull'); if (!el) return;
+            el.innerHTML = window.dashboardData.aiInsights.map(ai => `<div class="ai-insight ${ai.type}" style="margin-bottom:8px;"><p>${ai.text}</p><small>${ai.time}</small></div>`).join('');
+        }
+
+        function updateChartFull(type, btn) {
+            document.querySelectorAll('#section-analytics .chart-tab').forEach(t=>t.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const container = document.getElementById('chartContainerFull'); if (!container) return;
+            const data = type==='status'?[{l:'Todo',v:8,c:'#64748B',h:80},{l:'In Progress',v:12,c:'#6366F1',h:140},{l:'Review',v:5,c:'#F59E0B',h:60},{l:'Done',v:23,c:'#10B981',h:200}]:type==='priority'?[{l:'Low',v:6,c:'#10B981',h:60},{l:'Medium',v:15,c:'#6366F1',h:160},{l:'High',v:18,c:'#F59E0B',h:180},{l:'Urgent',v:9,c:'#EF4444',h:100}]:[{l:'Jan',v:72,h:140},{l:'Feb',v:85,h:170},{l:'Mar',v:68,h:130},{l:'Apr',v:90,h:190},{l:'May',v:78,h:150}];
+            let html = '<div class="chart-placeholder">';
+            data.forEach(d=>html+=`<div style="text-align:center"><div class="chart-bar" style="height:${d.h}px;background:${d.c||'linear-gradient(180deg,var(--primary),var(--accent))'}">${d.v}${type==='monthly'?'%':''}</div><small style="color:var(--text-muted);margin-top:8px;display:block">${d.l}</small></div>`);
+            html+='</div>'; container.innerHTML = html;
+        }
+
+        function toggleSidebar() { const s = document.getElementById('sidebar'), o = document.getElementById('sidebarOverlay'), i = document.getElementById('hamburgerIcon'); if (s.classList.contains('open')) { closeSidebar(); } else { s.classList.add('open'); o.classList.add('active'); i.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'; } }
+        function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('active'); document.getElementById('hamburgerIcon').innerHTML = '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+        function toggleTheme() { document.body.classList.toggle('light-theme'); const isLight = document.body.classList.contains('light-theme'); localStorage.setItem('theme', isLight ? 'light' : 'dark'); document.getElementById('themeIcon').textContent = isLight ? '☀️' : '🌙'; showToast(isLight ? 'Light mode ☀️' : 'Dark mode 🌙'); }
+        if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); setTimeout(() => { const ti = document.getElementById('themeIcon'); if (ti) ti.textContent = '☀️'; }, 100); }
+        function toggleProfileDropdown() { document.getElementById('profileDropdown').classList.toggle('active'); }
+        document.addEventListener('click', function(e) { const dd = document.getElementById('profileDropdown'), pb = document.getElementById('profileBtn'), sa = document.getElementById('sidebarAvatar'); if (dd && !dd.contains(e.target) && !(pb && pb.contains(e.target)) && !(sa && sa.contains(e.target))) { dd.classList.remove('active'); } });
+        function openAIChat() { document.getElementById('aiChatModal').classList.add('active'); document.getElementById('aiChatInput').focus(); closeSidebar(); }
+        function closeAIChat() { document.getElementById('aiChatModal').classList.remove('active'); }
+        function sendAIMessage() { const input = document.getElementById('aiChatInput'), msg = input.value.trim(); if (!msg) return; const body = document.getElementById('aiChatBody'); body.innerHTML += `<div class="ai-message user">${esc(msg)}</div>`; input.value = ''; setTimeout(() => { const r = ["Based on your projects, I recommend prioritizing Mobile App Development.","You have 5 overdue tasks. Want me to help reschedule?","Great progress! Your productivity score is 87%.","I suggest breaking down UI Component Library into smaller tasks.","Performance Optimization needs immediate attention."]; body.innerHTML += `<div class="ai-message assistant">${r[Math.floor(Math.random()*r.length)]}</div>`; body.scrollTop = body.scrollHeight; }, 700); body.scrollTop = body.scrollHeight; }
+        function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+        function showToast(msg) { const t = document.createElement('div'); t.textContent = msg; t.style.cssText = 'position:fixed;top:20px;right:20px;z-index:10000;padding:14px 24px;border-radius:10px;color:white;background:#10B981;box-shadow:0 8px 24px rgba(0,0,0,0.3);font-family:Inter,sans-serif;font-size:14px;font-weight:500;animation:slideIn 0.3s ease;'; document.body.appendChild(t); setTimeout(() => { t.style.animation = 'slideOut 0.3s ease'; setTimeout(() => t.remove(), 300); }, 2000); }
+
+        window.dashboardData = {
+            projects: [{ id: 1, name: 'Website Redesign', status: 'active', progress: 75, dueDate: '2024-02-15', health: 'healthy', tasks: 12, completedTasks: 9 },{ id: 2, name: 'Mobile App Development', status: 'active', progress: 45, dueDate: '2024-03-01', health: 'at-risk', tasks: 20, completedTasks: 9 },{ id: 3, name: 'API Integration', status: 'completed', progress: 100, dueDate: '2024-01-10', health: 'healthy', tasks: 8, completedTasks: 8 },{ id: 4, name: 'Database Migration', status: 'active', progress: 60, dueDate: '2024-02-28', health: 'healthy', tasks: 15, completedTasks: 9 },{ id: 5, name: 'UI Component Library', status: 'delayed', progress: 20, dueDate: '2024-01-20', health: 'delayed', tasks: 25, completedTasks: 5 },{ id: 6, name: 'Performance Optimization', status: 'at-risk', progress: 35, dueDate: '2024-02-10', health: 'at-risk', tasks: 10, completedTasks: 3 },{ id: 7, name: 'Security Audit', status: 'active', progress: 90, dueDate: '2024-01-30', health: 'healthy', tasks: 6, completedTasks: 5 },{ id: 8, name: 'Documentation', status: 'active', progress: 50, dueDate: '2024-03-15', health: 'healthy', tasks: 18, completedTasks: 9 }],
+            tasks: [{ id: 1, name: 'Design homepage layout', project: 'Website Redesign', priority: 'HIGH', status: 'completed', dueDate: '2024-01-25' },{ id: 2, name: 'Implement authentication', project: 'Mobile App Development', priority: 'URGENT', status: 'pending', dueDate: '2024-01-20' },{ id: 3, name: 'Write API documentation', project: 'API Integration', priority: 'MEDIUM', status: 'completed', dueDate: '2024-01-15' },{ id: 4, name: 'Optimize database queries', project: 'Database Migration', priority: 'HIGH', status: 'pending', dueDate: '2024-02-01' },{ id: 5, name: 'Create button components', project: 'UI Component Library', priority: 'LOW', status: 'pending', dueDate: '2024-01-18' },{ id: 6, name: 'Fix memory leaks', project: 'Performance Optimization', priority: 'URGENT', status: 'pending', dueDate: '2024-01-22' },{ id: 7, name: 'Penetration testing', project: 'Security Audit', priority: 'HIGH', status: 'completed', dueDate: '2024-01-28' },{ id: 8, name: 'Update README', project: 'Documentation', priority: 'LOW', status: 'pending', dueDate: '2024-03-10' }],
+            activities: [{ action: 'Project Created', detail: 'Website Redesign project was created', time: '2 hours ago' },{ action: 'Task Completed', detail: 'Design homepage layout marked as complete', time: '4 hours ago' },{ action: 'Status Changed', detail: 'API Integration moved to Completed', time: '6 hours ago' },{ action: 'Task Added', detail: 'Implement authentication added to Mobile App', time: '8 hours ago' },{ action: 'AI Suggestion', detail: 'AI recommended 8 tasks for Database Migration', time: '1 day ago' }],
+            aiInsights: [{ type: 'warning', text: 'Mobile App Development is at risk - 45% complete with 2 weeks remaining', time: 'Just now' },{ type: 'success', text: 'Great progress! You completed 9 tasks this week, 20% above average', time: '1 hour ago' },{ type: 'info', text: 'Consider breaking down UI Component Library into smaller milestones', time: '3 hours ago' },{ type: 'warning', text: 'Performance Optimization has 5 overdue tasks - review immediately', time: '5 hours ago' }]
+        };
+    console.log("dashboardData =", window.dashboardData);
+    alert("REACHED DASHBOARD DATA");
+//loadUserData();
+//initDashboard();
+
+        function initDashboard() { updateDateTime(); setInterval(updateDateTime, 60000); renderKPICards(); renderProjectTable(); renderTaskOverview(); renderActivityTimeline(); renderDeadlines(); renderAIInsights(); updateChart('status', document.querySelector('#section-dashboard .chart-tab.active')); animateCounters(); }
+        function updateDateTime() { const now = new Date(); const el = document.getElementById('currentDateTime'); if (el) el.textContent = `${now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})} • ${now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}`; }
+        function renderKPICards() { const tp = window.dashboardData.projects.length, tt =window.dashboardData.tasks.length; const ct = window.dashboardData.tasks.filter(t=>t.status==='completed').length; const pt = window.dashboardData.tasks.filter(t=>t.status==='pending').length; const ip = window.dashboardData.projects.filter(p=>p.status==='active').length; const prod = tt>0?Math.round((ct/tt)*100):0; const grid = document.getElementById('kpiGrid'); if (!grid) return; grid.innerHTML = `<div class="kpi-card glass-card"><div class="kpi-icon">📁</div><div class="kpi-content"><span class="kpi-label">Total Projects</span><span class="kpi-value" data-target="${tp}">0</span><span class="kpi-change positive">+2 this week</span></div></div><div class="kpi-card glass-card"><div class="kpi-icon">✅</div><div class="kpi-content"><span class="kpi-label">Total Tasks</span><span class="kpi-value" data-target="${tt}">0</span><span class="kpi-change positive">+8 today</span></div></div><div class="kpi-card glass-card"><div class="kpi-icon">🎯</div><div class="kpi-content"><span class="kpi-label">Completed Tasks</span><span class="kpi-value" data-target="${ct}">0</span><span class="kpi-change positive">${prod}%</span></div></div><div class="kpi-card glass-card"><div class="kpi-icon">⏳</div><div class="kpi-content"><span class="kpi-label">Pending Tasks</span><span class="kpi-value" data-target="${pt}">0</span><span class="kpi-change warning">5 overdue</span></div></div><div class="kpi-card glass-card"><div class="kpi-icon">🚀</div><div class="kpi-content"><span class="kpi-label">In Progress</span><span class="kpi-value" data-target="${ip}">0</span><span class="kpi-change positive">Active</span></div></div><div class="kpi-card glass-card highlight"><div class="kpi-icon">📈</div><div class="kpi-content"><span class="kpi-label">Productivity Score</span><span class="kpi-value" data-target="${prod}">0<span style="font-size:18px">%</span></span><div class="kpi-progress"><div class="kpi-progress-bar" style="width:${prod}%"></div></div></div></div>`; }
+        function renderProjectTable() { const tbody = document.getElementById('projectTableBody'); if (!tbody) return; tbody.innerHTML = window.dashboardData.projects.map(p => `<tr><td class="project-name">${p.name}</td><td><span class="status-badge ${p.status}">${p.status}</span></td><td><div class="progress-cell"><div class="progress-bar-sm"><div class="progress-fill ${p.health}" style="width:${p.progress}%"></div></div><span class="progress-text">${p.progress}%</span></div></td><td>${new Date(p.dueDate).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td><td><span class="status-badge ${p.health}">${p.health}</span></td></tr>`).join(''); }
+        function renderTaskOverview() { const list = document.getElementById('taskOverviewList'); if (!list) return; const tasks = [...window.dashboardData.tasks.filter(t=>t.priority==='HIGH'||t.priority==='URGENT').slice(0,3),...window.dashboardData.tasks.filter(t=>t.status==='pending'&&new Date(t.dueDate)<new Date()).slice(0,2),...window.dashboardData.tasks.filter(t=>t.status==='completed').slice(-3)]; list.innerHTML = tasks.map(t => { const pc = t.priority==='HIGH'||t.priority==='URGENT'?'high':t.priority==='MEDIUM'?'medium':'low'; const badge = t.status==='completed'?'<span class="task-overview-badge completed">Done</span>':(t.status==='pending'&&new Date(t.dueDate)<new Date())?'<span class="task-overview-badge overdue">Overdue</span>':'<span class="task-overview-badge">Pending</span>'; return `<div class="task-overview-item"><div class="task-priority-dot ${pc}"></div><div class="task-overview-info"><span class="task-overview-name">${t.name}</span><span class="task-overview-meta">${t.project} · ${new Date(t.dueDate).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span></div>${badge}</div>`; }).join(''); }
+        function renderActivityTimeline() { const el = document.getElementById('activityTimeline'); if (el) el.innerHTML = window.dashboardData.activities.map(a => `<div class="activity-item"><p>${a.action}: ${a.detail}</p><small>${a.time}</small></div>`).join(''); }
+        function renderDeadlines() { const el = document.getElementById('deadlinesList'); if (!el) return; const dl = window.dashboardData.projects.filter(p=>p.status!=='completed').sort((a,b)=>new Date(a.dueDate)-new Date(b.dueDate)).slice(0,5); el.innerHTML = dl.map(d => { const date = new Date(d.dueDate), urgent = (date-new Date())/(1000*60*60*24)<7; return `<div class="deadline-item"><div class="deadline-date"><span class="deadline-day">${date.getDate()}</span><span class="deadline-month">${date.toLocaleString('en-US',{month:'short'})}</span></div><div class="deadline-info"><span class="deadline-name">${d.name}</span><span class="deadline-type">${d.tasks} tasks · ${d.progress}%</span></div>${urgent?'<span class="deadline-urgent">⚠ Urgent</span>':''}</div>`; }).join(''); }
+        function renderAIInsights() { const el = document.getElementById('aiInsightsList'); if (el) el.innerHTML = window.dashboardData.aiInsights.map(ai => `<div class="ai-insight ${ai.type}" onclick="openAIChat()"><p>${ai.text}</p><small>${ai.time}</small></div>`).join(''); }
+        function updateChart(type, btn) { document.querySelectorAll('#section-dashboard .chart-tab').forEach(t=>t.classList.remove('active')); if (btn) btn.classList.add('active'); const container = document.getElementById('chartContainer'); if (!container) return; const data = type==='status'?[{l:'Todo',v:8,c:'#64748B',h:80},{l:'In Progress',v:12,c:'#6366F1',h:140},{l:'Review',v:5,c:'#F59E0B',h:60},{l:'Done',v:23,c:'#10B981',h:200}]:type==='priority'?[{l:'Low',v:6,c:'#10B981',h:60},{l:'Medium',v:15,c:'#6366F1',h:160},{l:'High',v:18,c:'#F59E0B',h:180},{l:'Urgent',v:9,c:'#EF4444',h:100}]:[{l:'Jan',v:72,h:140},{l:'Feb',v:85,h:170},{l:'Mar',v:68,h:130},{l:'Apr',v:90,h:190},{l:'May',v:78,h:150}]; let html = '<div class="chart-placeholder">'; data.forEach(d=>html+=`<div style="text-align:center"><div class="chart-bar" style="height:${d.h}px;background:${d.c||'linear-gradient(180deg,var(--primary),var(--accent))'}">${d.v}${type==='monthly'?'%':''}</div><small style="color:var(--text-muted);margin-top:8px;display:block">${d.l}</small></div>`); html+='</div>'; container.innerHTML = html; }
+        function animateCounters() { document.querySelectorAll('.kpi-value[data-target]').forEach(el=>{ const target=parseInt(el.getAttribute('data-target')),start=performance.now(); function update(now){const p=Math.min((now-start)/1500,1),v=Math.floor(target*(1-Math.pow(1-p,3)));if(el.querySelector('span'))el.innerHTML=v+'<span style="font-size:18px">%</span>';else el.textContent=v;if(p<1)requestAnimationFrame(update);} requestAnimationFrame(update); }); }
+        function openProjectModal() {
+    const modal = document.getElementById('projectModal');
+    modal.classList.add('active');
+    modal.style.display = 'flex';
+
+    const form = modal.querySelector('form');
+    if (form) form.reset();
+}
+       function closeProjectModal() {
+    const modal = document.getElementById('projectModal');
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+}
+        function openTaskModal(){document.getElementById('taskModal').classList.add('active');updateTaskProjectSelect();}
+        function closeTaskModal(){document.getElementById('taskModal').classList.remove('active');}
+        function updateTaskProjectSelect(){const s=document.getElementById('taskProject');if(s)s.innerHTML='<option value="">Select project</option>'+window.dashboardData.projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');}
+      function createProject(e){
+    if(e) e.preventDefault();
+
+    const n = document.getElementById('projectName').value;
+    if(!n) return;
+
+    window.dashboardData.projects.push({
+        id: Date.now(),
+        name: n,
+        status: 'active',
+        progress: 0,
+        dueDate: document.getElementById('projectEnd').value || '2024-12-31',
+        health: 'healthy',
+        tasks: 0,
+        completedTasks: 0
+    });
+
+    window.dashboardData.activities.unshift({
+        action: 'Project Created',
+        detail: `${n} created`,
+        time: 'Just now'
+    });
+
+    closeProjectModal();
+    refreshAll();
+    showToast('Project created!');
+}
+        function createTask(e){e.preventDefault();const n=document.getElementById('taskName').value,pid=document.getElementById('taskProject').value;if(!n||!pid)return;const proj=window.dashboardData.projects.find(p=>p.id==pid);window.dashboardData.tasks.push({id:Date.now(),name:n,project:proj?proj.name:'Unknown',priority:document.getElementById('taskPriority').value,status:'pending',dueDate:document.getElementById('taskDueDate').value||'2024-12-31'});window.dashboardData.activities.unshift({action:'Task Added',detail:`${n} added`,time:'Just now'});closeTaskModal();refreshAll();showToast('Task created!');}
+        function refreshAll(){renderKPICards();renderProjectTable();renderTaskOverview();renderActivityTimeline();renderDeadlines();renderAIInsights();animateCounters();renderProjectTableFull();renderTaskListFull();renderNotificationListFull();}
+        document.getElementById('projectModal').addEventListener('click',function(e){if(e.target===this)closeProjectModal();});
+        document.getElementById('taskModal').addEventListener('click',function(e){if(e.target===this)closeTaskModal();});
+        const animStyle=document.createElement('style'); animStyle.textContent='@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}'; document.head.appendChild(animStyle);
+    </script>
+</body>
+</html>

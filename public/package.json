@@ -1,0 +1,17 @@
+{
+  "name": "productivity-dashboard-app",
+  "version": "1.0.0",
+  "description": "Project and task productivity dashboard with connected frontend and backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "dashboard",
+    "projects",
+    "tasks",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT"
+}
